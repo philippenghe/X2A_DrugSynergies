@@ -1,0 +1,244 @@
+# Discovery of optimal drug combinations
+
+*Can AI find the few drug pairs that work together, among tens of thousands
+of possibilities — without running every experiment?*
+
+**Session 10 — Introduction to AI, 2A, École Polytechnique.**
+90 minutes of lecture, 90 minutes of lab. Everything runs on the CPU.
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippenghe/X2A_DrugSynergies/blob/main/TD_synergies.ipynb)
+
+![Active learning cycle in synergistic drug discovery](images/image_drug_combinations.png)
+
+## Summary
+
+Cancer cells quickly become resistant to single drugs, so most chemotherapies
+combine two already-approved molecules. The interesting pairs are the
+synergistic ones, where the combined effect exceeds the sum of the individual
+effects — and they are rare: 3.5% of the pairs in this data set. With
+thousands of candidate drugs and hundreds of cancer cell lines, the search
+space is far too large to explore exhaustively.
+
+In this session you will train a network to predict synergy from a drug pair
+and its cellular context, test how far its predictions generalise to drugs and
+cell lines it has never seen, and finally let the model choose its own
+experiments.
+
+## Lecture
+
+- Drug discovery challenges: resistance, repurposing, why combinations, and
+  the cost of a real screening campaign
+- Concepts in drug responses: dose-response, IC50, how synergy is quantified
+  (Loewe and Bliss scores)
+- Cell models: cancer cell lines, tissues of origin, gene expression as a
+  description of the cellular environment
+- Drug combinations: representing a molecule as a vector (fingerprints), the
+  combinatorial explosion, and what a predictor can realistically learn
+- Active learning: closing the loop between prediction and experiment, and
+  the exploration-exploitation trade-off
+
+## Lab
+
+| Part | Subject | Time |
+|---|---|---|
+| 1 | The data, and how a synergy score is calculated | 15 min |
+| 2 | Build a model, and train it | 35 min |
+| 3 | How well does the model generalize? | 20 min |
+| 4 | Let the model choose the experiments | 20 min |
+| 5 | Bonus: which representation is important? | spare time |
+
+Part 1 builds a dose-response grid, computes the expected inhibition under
+Bliss independence, reads the excess as synergy, and shows the same experiment
+as an isobologram against the Loewe additivity line — so that the score in the
+data set means something. Part 2 is the main one: the students build the
+network, check it, write one epoch of gradient descent, run the training loop,
+read the train and validation loss curves, and end on the precision-recall
+curve. Part 3
+compares four generalization scenarios against the values published in the
+article, one scenario per cell. Part 4 runs active learning campaigns and
+varies the batch size. Part 5 compares six drug representations and two cell
+representations.
+
+### Data
+
+The real screening campaign behind the article: 38 anticancer drugs, 22 of
+them FDA-approved, combined pairwise across 29 cancer cell lines drawn from
+six tissues — 15 117 measured combinations, of which 537 (3.55%) are
+synergistic. Each pair was tested over a grid of concentrations in replicate
+on a robotic platform, and the resulting dose-response surfaces were reduced
+to a single Loewe synergy score. Each cell line comes with the expression
+profile of 908 landmark genes.
+
+Because every combination in this matrix has already been measured, the lab
+can reveal them one batch at a time, and so replay a screening campaign that
+originally took months of robot time.
+
+Data from DrugComb and GDSC, as published by the authors in
+[LBiophyEvo/DrugSynergy](https://github.com/LBiophyEvo/DrugSynergy) and
+converted here to a dependency-free format — see
+[`data/README.md`](data/README.md) for the schema, the provenance and how to
+regenerate it.
+
+### Methods
+
+MLP with a shared drug encoder, gradient descent, cross-entropy loss with
+class weighting, early stopping, evaluation on imbalanced data (PR-AUC and
+precision at rank k), model ensembles for uncertainty estimation, acquisition
+functions.
+
+---
+
+## For students: how to run the lab
+
+**On Google Colab** — click the badge above. Nothing to install. You need a
+Google account. Download your results as you go: if the network drops, the
+session loses its memory.
+
+**On Colab with no repository** — two files travel together:
+`TD_synergies.ipynb` and `lab_files.zip`, which holds `td_utils.py` and the
+data. Upload the notebook to Colab (File > Upload notebook) and run the first
+cell. It asks for `lab_files.zip`, unpacks it, and the rest of the notebook
+runs normally. Use this route while the repository is not published.
+
+**On your own machine** — with `pip`, in a new virtual environment. This is
+the recommended local route:
+
+```bash
+git clone https://github.com/philippenghe/X2A_DrugSynergies.git
+cd X2A_DrugSynergies
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python3 check_install.py          # checks that everything works
+jupyter lab TD_synergies.ipynb
+```
+
+or with `conda`, from this file, which takes every package from conda-forge:
+
+```bash
+conda env create -f environment.yml && conda activate td-synergies
+python3 check_install.py
+jupyter lab TD_synergies.ipynb
+```
+
+The lab needs numpy, pandas, matplotlib and torch only. All four are already
+installed on Colab.
+
+**Do not install torch with `pip` inside an Anaconda environment.** This is
+the one combination that breaks. The conda packages bring the Intel maths
+library, and the pip package of torch brings a second copy of the Intel
+OpenMP runtime. Two copies in one process stop the kernel at the first
+figure. Use one package manager, not two: either the `pip` route above in a
+new virtual environment, or the conda file. See Troubleshooting below.
+
+**Before the session**: open the notebook and run the first cell, so that any
+installation problem is solved in advance and not during the lab.
+
+## Troubleshooting
+
+**The kernel dies, and the terminal shows "OMP: Error #15".** This happens on
+Windows. PyTorch and numpy each carry a copy of the Intel OpenMP library, and
+two copies in one process stop the process. The notebook sets
+`KMP_DUPLICATE_LIB_OK=TRUE` on Windows, which lets the process continue. Intel
+calls this workaround unsafe, because it can also give wrong results without
+any message.
+
+Two clean solutions remove the conflict instead:
+
+- use one single source for the packages. The conda file in this repository
+  takes pytorch and numpy from conda-forge, so there is one OpenMP library
+  only: `conda env create -f environment.yml`.
+- or use a pip virtual environment, with no conda in it. The numpy wheel on
+  PyPI uses OpenBLAS and not MKL, so there is no second copy.
+
+A mix of the two package managers in the same environment is the usual cause.
+
+**Colab has none of these problems.** It runs on Linux with one consistent set
+of packages. If a laptop resists, use Colab.
+
+## Repository layout
+
+```
+TD_synergies.ipynb           the lab, with four functions to write
+TD_synergies_corrige.ipynb   the answers
+lab_files.zip                td_utils.py and data/, for Colab without a repository
+td_utils.py                  loading, splits, training loop, figures
+check_install.py             installation check (~1 min)
+data/                        the data; provenance in data/README.md
+tools/build_notebooks.py     rebuilds both notebooks from one source
+tools/prepare_data.py        regenerates data/ from the authors' repository
+tools/check_dataset.py       checks the order of magnitude of each scenario
+tools/ipc.py, torch_pickle.py  Feather and PyTorch-pickle readers, no dependency
+```
+
+## Notes for the teacher
+
+**What the students write.** Five gaps, about thirty lines: the Bliss
+expectation on a dose grid, the three blocks of the network, the forward pass
+with a shared encoder, the five steps of one training epoch, the precision at
+rank k, and the three acquisition functions. Everything else is given,
+otherwise 90 minutes is not enough.
+
+Part 2 carries most of the work now. A test cell runs between the model and
+the training: it checks the output shape, the range of the probabilities, that
+the drug encoder is shared, and that exchanging the two drugs changes nothing.
+That last check is the one that catches the interesting mistake, because a
+model built with a concatenation trains and scores without ever complaining.
+`admin/solutions_projection.html` holds the same answers on eight screens, in
+large type, for the projector.
+
+**Calculation cost.** The configuration cell at the top of the notebook holds
+every knob (`EPOCHS`, `EPOCHS_FAST`, `N_FOLDS`, `AL_*`). Run `check_install.py`
+on a slow machine for the orders of magnitude; if it takes more than 90
+seconds, lower those values. The expensive cells are part 3 (nine trainings),
+part 4 (four campaigns), and part 5 (nine trainings, which is why part 5 is a
+bonus).
+
+**Reference values.** The article reports, for its MLP on this data set:
+0.59 ± 0.20 on a new pair, 0.51 ± 0.17 on a new cell line, 0.38 ± 0.07 on a
+new tissue, 0.37 ± 0.23 on a new drug, against 0.036 for a random order. The
+notebook draws these values next to the ones the students obtain.
+
+**On part 3, a warning.** With three folds the standard deviations are as
+large as the differences between scenarios, exactly as in the article, which
+needed 20 to 50 folds. The notebook is written accordingly: it presents the
+published numbers as the reference, it makes the error bars an object of
+study, and it states the published conclusion — a new drug is harder than a
+new cell line — as the article's result rather than as something three folds
+can establish. If you want the published order to come out cleanly in the
+session, raise `N_FOLDS` to about ten, which costs about ten minutes: better
+run once at home and shown, than on 25 laptops.
+
+**Active learning.** On a pool of 2 608 pairs with 71 synergistic ones, 700
+model-driven measurements find about 66% of them, against 28% for random
+selection.
+
+**The two moments not to miss.** The train/validation curves in part 2, where
+the two PR-AUC curves separate and early stopping becomes visible rather than
+abstract. And the batch size in part 4: small batches find more per
+measurement, which contradicts the throughput intuition and connects the lab
+to real platform constraints.
+
+**To modify the lab.** Do not edit the notebooks by hand. Both are produced
+by `python3 tools/build_notebooks.py` from one source, which keeps the answers
+from drifting away from the lab. The same command rebuilds `lab_files.zip`,
+so run it again after any change to `data/` or to `td_utils.py`.
+
+**The first cell of the notebook** points at
+`github.com/philippenghe/X2A_DrugSynergies`. It clones that repository when
+the files are not already there, and falls back to asking for
+`lab_files.zip` if the clone fails. Change `REPO_URL` if you rename or move
+the repository.
+
+## Licence
+
+The teaching material — the notebooks, `td_utils.py` and the scripts in
+`tools/` — is under the MIT licence; see `LICENSE`. The files in `data/` are
+derived from DrugComb and from GDSC and keep the conditions of those two
+databases; see `data/README.md`.
+
+## Reference
+
+S. Wang, A. Allauzen, P. Nghe, V. Opuu, *A guide for active learning in
+synergistic drug discovery*, Scientific Reports 15:3484 (2025),
+[doi:10.1038/s41598-025-85600-3](https://doi.org/10.1038/s41598-025-85600-3).
+Code: [LBiophyEvo/DrugSynergy](https://github.com/LBiophyEvo/DrugSynergy).

@@ -1,0 +1,16 @@
+# Local install with conda:
+#   conda env create -f environment.yml
+#   conda activate td-synergies
+#
+# scikit-learn is not necessary for the lab. Only tools/check_dataset.py,
+# which prepares the session, uses it.
+name: td-synergies
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.24
+  - pandas>=2.0
+  - matplotlib>=3.7
+  - pytorch-cpu>=2.0      # CPU build: no GPU is necessary
+  - jupyterlab>=4.0
