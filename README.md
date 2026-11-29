@@ -104,34 +104,45 @@ runs normally. For that route the students need two files, the notebook and
 the archive, both downloadable from this repository. Nothing to do in advance:
 the fallback only appears when the clone does not work.
 
-**On your own machine** — with `pip`, in a new virtual environment. This is
-the recommended local route:
+**On your own machine.** First get the files:
 
 ```bash
-cd ~/Documents                    # or wherever you keep your work
+cd ~/Documents                    # Windows: cd $HOME\Documents
 git clone https://github.com/philippenghe/X2A_DrugSynergies.git
 cd X2A_DrugSynergies
+```
+
+The first line decides where everything lands: `git clone` makes the folder
+inside the directory you are in, and a terminal usually starts in your home
+folder.
+
+Then install the libraries. **With `pip`, in a new virtual environment** —
+the recommended route:
+
+```bash
 python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+```
+
+**Or with `conda`**, from the file in this repository, which takes every
+package from conda-forge:
+
+```bash
+conda env create -f environment.yml && conda activate td-synergies
+```
+
+Either way, finish with:
+
+```bash
 python3 check_install.py          # checks that everything works
 jupyter lab TD_synergies.ipynb
 ```
 
-The first line decides where everything lands. `git clone` makes the folder
-inside the directory you are in, so move there first; a terminal usually
-starts in your home folder. Everything then stays inside
-`X2A_DrugSynergies`, including `.venv` and the libraries it installs: delete
-that one folder and nothing is left behind.
-
-On Windows use `cd $HOME\Documents` for the first line.
-
-or with `conda`, from this file, which takes every package from conda-forge:
-
-```bash
-conda env create -f environment.yml && conda activate td-synergies
-python3 check_install.py
-jupyter lab TD_synergies.ipynb
-```
+The two routes differ in where the environment lives. With `pip`, it is the
+`.venv` folder inside `X2A_DrugSynergies`: delete that one folder and nothing
+is left behind. With `conda`, it sits among your other conda environments, so
+removing the project folder leaves it there; `conda env remove -n
+td-synergies` takes it away.
 
 The lab needs numpy, pandas, matplotlib and torch only. All four are already
 installed on Colab.
