@@ -90,20 +90,25 @@ functions.
 
 ## For students: how to run the lab
 
+A step-by-step guide, written for someone who has never used a notebook, is in
+[`GETTING_STARTED.md`](GETTING_STARTED.md). The short version follows.
+
 **On Google Colab** — click the badge above. Nothing to install. You need a
 Google account. Download your results as you go: if the network drops, the
 session loses its memory.
 
-**On Colab with no repository** — two files travel together:
-`TD_synergies.ipynb` and `lab_files.zip`, which holds `td_utils.py` and the
-data. Upload the notebook to Colab (File > Upload notebook) and run the first
-cell. It asks for `lab_files.zip`, unpacks it, and the rest of the notebook
-runs normally. Use this route while the repository is not published.
+**If the clone fails** — on a network that blocks GitHub, for example — the
+first cell falls back: it asks for `lab_files.zip`, which holds `td_utils.py`
+and `data/`, and unpacks it into the session. The rest of the notebook then
+runs normally. For that route the students need two files, the notebook and
+the archive, both downloadable from this repository. Nothing to do in advance:
+the fallback only appears when the clone does not work.
 
 **On your own machine** — with `pip`, in a new virtual environment. This is
 the recommended local route:
 
 ```bash
+cd ~/Documents                    # or wherever you keep your work
 git clone https://github.com/philippenghe/X2A_DrugSynergies.git
 cd X2A_DrugSynergies
 python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
@@ -111,6 +116,14 @@ pip install -r requirements.txt
 python3 check_install.py          # checks that everything works
 jupyter lab TD_synergies.ipynb
 ```
+
+The first line decides where everything lands. `git clone` makes the folder
+inside the directory you are in, so move there first; a terminal usually
+starts in your home folder. Everything then stays inside
+`X2A_DrugSynergies`, including `.venv` and the libraries it installs: delete
+that one folder and nothing is left behind.
+
+On Windows use `cd $HOME\Documents` for the first line.
 
 or with `conda`, from this file, which takes every package from conda-forge:
 

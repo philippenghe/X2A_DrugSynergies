@@ -1,0 +1,144 @@
+# How to run the lab
+
+Two ways. **Google Colab is the normal one**: nothing to install, and it works
+on any machine. The local way is for students who already have Python running
+and prefer to work offline.
+
+---
+
+## A. Google Colab — the normal way
+
+You need a Google account. Nothing else.
+
+### 1. Open the notebook
+
+Click this link:
+
+**[Open the lab in Colab](https://colab.research.google.com/github/philippenghe/X2A_DrugSynergies/blob/main/TD_synergies.ipynb)**
+
+Colab opens in your browser with the notebook already loaded.
+
+### 2. Allow the notebook to run
+
+A warning appears: *"This notebook was not authored by Google"*. Click
+**Run anyway**. Every notebook that comes from GitHub shows this message.
+
+### 3. Save your own copy — do this before you start
+
+Go to **File > Save a copy in Drive**.
+
+This step matters. Until you do it, you are looking at a read-only view of the
+repository, and your work is saved nowhere. After it, a copy lives in your own
+Google Drive and everything you type is kept. Work in that copy; its name
+starts with "Copy of".
+
+### 4. Run the first cell
+
+Click the first cell with code in it, then press **Shift + Enter**, or click
+the play button on its left.
+
+The cell downloads the lab files and loads the libraries. It takes a few
+seconds and prints `cloned from https://github.com/...`. You do not need to
+install anything.
+
+### 5. Work through the notebook
+
+Go down the notebook cell by cell. Read the text cells; run the code cells
+with Shift + Enter, in order.
+
+Five places are marked `# TODO`. Write your code there before you run the
+cell. The notebook explains what each one must do, and part 2 has a test cell
+that tells you whether your network is correct before you train it.
+
+If a cell fails, read the last line of the error first. It usually names the
+problem.
+
+### 6. At the end
+
+Your copy is already in your Google Drive. There is nothing to send and
+nothing to save.
+
+---
+
+## B. On your own machine
+
+Use this way only if Python already works on your computer.
+
+### 1. Get the files
+
+On the repository page, click the green **Code** button, then
+**Download ZIP**. Unzip it into an **empty** folder.
+
+Do not unzip it inside a folder that already has the same name. You would get
+one folder inside another with the same name, and the notebook would not find
+its files.
+
+### 2. Open a terminal in that folder
+
+On Windows, Shift + right-click inside the folder, then *Open PowerShell
+window here*. On macOS or Linux, open a terminal and `cd` into the folder.
+
+The terminal must be **inside** the folder that holds `TD_synergies.ipynb`.
+Type `dir` on Windows, or `ls` elsewhere: you should see the notebook listed.
+If you do not, you are in the wrong place and the next commands will fail.
+
+### 3. Make a clean environment and install four libraries
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+source .venv/bin/activate     # macOS and Linux
+pip install -r requirements.txt
+```
+
+**Do not skip the virtual environment, above all if you have Anaconda.**
+Installing torch with pip inside an Anaconda environment puts two copies of
+the Intel OpenMP library in one process. The notebook then stops at the first
+figure, with no useful message. A new virtual environment avoids this.
+
+### 4. Check that it works
+
+```bash
+python check_install.py
+```
+
+The script loads the data, builds a network, trains it for five epochs and
+times each step. If something is missing, it says which step failed.
+
+### 5. Start the notebook
+
+```bash
+jupyter lab TD_synergies.ipynb
+```
+
+From here, follow steps 5 and 6 of part A. The only difference: the first cell
+downloads nothing, because the files are already next to the notebook.
+
+---
+
+## If something goes wrong
+
+**"Too many active sessions" on Colab.** Go to **Runtime > Manage sessions**
+and stop the ones you no longer need. Closing a browser tab does not stop a
+session; it keeps running for about 90 minutes.
+
+**Colab says it has lost the connection.** The session stops after some time
+without activity. Run the cells again from the first one; it takes a few
+seconds to get back.
+
+**The kernel dies, and the terminal says `OMP: Error #15`.** This is the
+Anaconda problem of step 3 above. Make a new virtual environment with `pip`
+only, or use Colab.
+
+**The first cell cannot download the files.** Some networks block GitHub. The
+cell then asks you for `lab_files.zip` instead. Download that file from the
+repository (click it, then the download button), and select it when the cell
+asks. The rest works the same way.
+
+**A `# TODO` cell raises `NotImplementedError`.** That is the lab telling you
+that this is where you write your code.
+
+**The model trains, but the test cell in part 2 fails.** Read which of the
+four checks failed. The last one, about exchanging the two drugs, means that
+your forward pass is not symmetric: use the same encoder for both drugs, and
+add the two results instead of putting them side by side.
