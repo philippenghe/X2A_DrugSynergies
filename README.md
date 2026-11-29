@@ -108,6 +108,11 @@ the fallback only appears when the clone does not work.
 the block for your system. Give one command at a time, and wait until it is
 complete.
 
+The first commands need git. Students who do not have git take the archive in
+place of the clone: **Code > Download ZIP** on this page, then step 1 of
+[`GETTING_STARTED.md`](GETTING_STARTED.md). Put the project in a folder that
+no cloud service synchronizes.
+
 On **macOS** or **Linux**, in Terminal:
 
 ```bash

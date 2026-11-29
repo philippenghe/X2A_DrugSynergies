@@ -64,16 +64,41 @@ nothing to save.
 
 Use this way only if Python already works on your computer.
 
+Put the project in a folder that **no cloud service synchronizes**. Google
+Drive, OneDrive and Dropbox folders are not correct. The environment that you
+make in step 3 holds thousands of files. The synchronization of these files is
+very slow, and it can fail.
+
 ### 1. Get the files
 
-On the repository page, click the green **Code** button, then
-**Download ZIP**. Unzip it into an **empty** folder.
+There are two ways. The first way needs git. To know if you have git, type
+`git --version`: a version number is the answer if you have it.
 
-Do not unzip it inside a folder that already has the same name. You would get
-one folder inside another with the same name, and the notebook would not find
-its files.
+**Way 1, with git.** Open a terminal, then give these commands:
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/philippenghe/X2A_DrugSynergies.git
+cd X2A_DrugSynergies
+```
+
+On macOS or Linux, write `cd ~/Documents` in place of the first command.
+
+`git clone` makes the project folder in the directory where you are. Thus
+these three commands put the project in your `Documents`. Keep this terminal
+for all the next steps, and go directly to step 3.
+
+**Way 2, without git.** On the repository page, click the green **Code**
+button, then **Download ZIP**. Unzip the archive into an **empty** folder.
+
+Windows proposes a folder that has the name of the archive. Accept it. Then
+open this folder: you can find a second folder with the same name inside it.
+The files of the lab are in that second folder. Your terminal must be in the
+folder that holds `TD_synergies.ipynb`, and not above it.
 
 ### 2. Open a terminal in that folder
+
+Do step 2 only after way 2. After way 1, your terminal is already correct.
 
 On Windows, Shift + right-click inside the folder, then *Open PowerShell
 window here*. On macOS or Linux, open a terminal and `cd` into the folder.
