@@ -108,19 +108,25 @@ the fallback only appears when the clone does not work.
 Windows, macOS and Linux:
 
 ```
-cd ~
+cd ~                  # or the folder where you want the project
 git clone https://github.com/philippenghe/X2A_DrugSynergies.git
 cd X2A_DrugSynergies
 ```
 
-These commands need git. Students who do not have git take the archive in
-place of the clone: **Code > Download ZIP** on this page, then step 1 of
-[`GETTING_STARTED.md`](GETTING_STARTED.md).
+`git clone` makes the project folder in the directory where you are. The
+first command decides which directory this is. `~` is your home folder; any
+other folder is correct, if no cloud service synchronizes it. On Windows,
+OneDrive usually synchronizes the `Documents` folder, and this is why the
+example uses the home folder.
 
-`git clone` makes the project folder in the directory where you are, thus in
-your home folder here. Do not put the project in a folder that a cloud
-service synchronizes. On Windows, OneDrive usually synchronizes the
-`Documents` folder, and this is why these commands use your home folder.
+These commands need git. Without git, click the green **Code** button at the
+top of this page, then **Download ZIP**, and unzip the archive into an empty
+folder. Windows proposes a folder that has the name of the archive: accept
+it, then open it, because you can find a second folder with the same name
+inside. The files of the lab are in that second folder. Then open a terminal
+in that second folder: on Windows, Shift + right-click inside it, then *Open
+PowerShell window here*. The terminal must be in the folder that holds
+`TD_synergies.ipynb`, and not above it.
 
 **Then, if you already use Jupyter**, install nothing before you know what is
 absent. The lab needs numpy, pandas, matplotlib and torch, and nothing else.
