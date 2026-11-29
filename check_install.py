@@ -118,8 +118,17 @@ def main():
             detail = f()
         except Exception as exc:                      # noqa: BLE001
             print(f"  FAILED {name}\n         {type(exc).__name__}: {exc}")
-            print("\nThe lab cannot run as it is. "
-                  "See the installation instructions in the README.")
+            if isinstance(exc, ModuleNotFoundError):
+                print("\nA library is missing in the Python that runs this "
+                      "script.\nInstall the libraries with this exact "
+                      "command:\n\n"
+                      f'    "{sys.executable}" -m pip install -r '
+                      "requirements.txt\n\n"
+                      "Use 'python -m pip', and not 'pip'. On Windows, 'pip' "
+                      "can\npoint to a different Python than the one you run.")
+            else:
+                print("\nThe lab cannot run as it is. "
+                      "See the installation instructions in the README.")
             return 1
         dt = time.time() - t0
         total += dt

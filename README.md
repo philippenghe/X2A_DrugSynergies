@@ -116,7 +116,8 @@ git clone https://github.com/philippenghe/X2A_DrugSynergies.git
 cd X2A_DrugSynergies
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
 python3 check_install.py
 jupyter lab TD_synergies.ipynb
 ```
@@ -129,7 +130,8 @@ git clone https://github.com/philippenghe/X2A_DrugSynergies.git
 cd X2A_DrugSynergies
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 python check_install.py
 jupyter lab TD_synergies.ipynb
 ```
@@ -142,8 +144,16 @@ first command puts you in `Documents`. Thus the project goes to
 `Documents/X2A_DrugSynergies`.
 
 The `venv` command makes a virtual environment. The command after it starts
-the environment. Then the prompt starts with `(.venv)`. This tells you that
-`pip` installs the libraries in the project, and not in your main Python.
+the environment. Then the prompt starts with `(.venv)`.
+
+**Write `python -m pip`, and not `pip`.** The two are not equivalent. `pip`
+alone is a program that your system finds on the `PATH`, and it can be the
+`pip` of a different Python. `python -m pip` is always the `pip` of the
+Python that you run. On Windows, a virtual environment that comes from
+Anaconda or Miniconda often has no `pip` program of its own. Then `pip`
+installs the libraries in the Anaconda Python, the virtual environment stays
+empty, and `check_install.py` says that numpy is missing. The `--upgrade pip`
+command corrects this environment, and it is also a good idea in itself.
 
 **If PowerShell refuses `.venv\Scripts\Activate.ps1`** with a message about
 scripts that are disabled, give this command, then give the activation

@@ -92,7 +92,8 @@ On **Windows**, in PowerShell:
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 On **macOS** or **Linux**:
@@ -100,12 +101,17 @@ On **macOS** or **Linux**:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
 ```
 
 After the second command, the prompt starts with `(.venv)`. If it does not,
-the environment is not active. Then `pip` installs in the wrong place: stop
-and do the second command again.
+the environment is not active. Stop, and do the second command again.
+
+Write `python -m pip`, and not `pip`. The two commands are not equivalent.
+`python -m pip` always installs in the Python that you run. `pip` alone can
+install in a different Python. If `check_install.py` tells you that numpy is
+missing, this is the cause: do the two `python -m pip` commands again.
 
 On Windows, the second command can give a message about scripts that are
 disabled. Give this command, then the second command again:
@@ -148,6 +154,11 @@ session; it keeps running for about 90 minutes.
 **Colab says it has lost the connection.** The session stops after some time
 without activity. Run the cells again from the first one; it takes a few
 seconds to get back.
+
+**You install again from zero, and nothing works as it should.** A terminal
+keeps a virtual environment in its memory. If you delete the project folder,
+the terminal still shows `(.venv)`, but the environment is not there. Close
+the terminal, open a new one, and start again at step 2.
 
 **The kernel dies, and the terminal says `OMP: Error #15`.** This is the
 Anaconda problem of step 3 above. Make a new virtual environment with `pip`
