@@ -135,27 +135,49 @@ how fast your machine is for this lab.
 **If the first step fails**, the message names the library that is absent.
 Install that library only, and then give the command again.
 
-If you have conda (Anaconda or Miniconda), install with conda:
+Two tools can install it: conda and pip. **Use the tool that installed your
+other libraries.** To know which tool this is, give this command:
+
+```
+conda list numpy
+```
+
+Look at the end of the line for numpy:
+
+- the line ends with `pypi` — your libraries come from pip;
+- the line does not end with `pypi` — they come from conda;
+- `conda` is not a command on your machine — you have no conda, thus pip.
+
+**With conda:**
 
 ```
 conda install conda-forge::<name of the library>
 ```
 
 For torch, the name of the conda package is `pytorch-cpu`, and not `torch`.
+Thus the command is `conda install conda-forge::pytorch-cpu`. The command
+`conda install torch` fails, because no package has this name.
 
-If you have a Python with pip, and no conda:
+conda needs some minutes to find a correct set of packages. If it cannot, or
+if the command gives errors, use way B.
+
+**With pip:**
 
 ```
 python -m pip install <name of the library>
 ```
 
-**Do not install torch with pip if your other libraries come from conda.**
-Each package manager brings its own copy of the Intel OpenMP library. Two
-copies in one process stop the notebook at the first figure, with no useful
-message. Use one package manager only.
+For torch, the name of the pip package is `torch`.
 
-conda needs some minutes to find a correct set of packages. If it cannot, or
-if the command gives errors, use way B.
+#### Why you must not mix the two tools
+
+A numpy from conda and a torch from pip each bring their own copy of a file
+with the name `libiomp5md.dll`. This file controls the processors. Two copies
+of it in one process stop the notebook at the first figure, with the message
+`OMP: Error #15`.
+
+No setting repairs this. If it happens to you, do way B: a new environment
+holds one set of libraries only, from one source.
 
 #### Way B — you do not have Jupyter, or way A does not work
 

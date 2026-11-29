@@ -139,11 +139,24 @@ does not, the terminal prints an address that starts with
 `http://localhost:8888/`. Keep that terminal open while you work, because it
 holds the Jupyter server, and press Ctrl+C in it at the end.
 
-If the first step fails, it names the library that is absent; install that
-one only, with conda if your other libraries come from conda (the package is
-`pytorch-cpu`, not `torch`), with pip if they come from pip. Never torch from
-pip beside a numpy from conda: two copies of the Intel OpenMP library stop
-the notebook at the first figure.
+If the first step fails, the message names the library that is absent.
+Install that library only, with the same tool that installed your other
+libraries. To know which tool this is, run `conda list numpy` and look at the
+end of the line:
+
+- the line ends with `pypi` — your libraries come from pip;
+- the line does not end with `pypi` — they come from conda;
+- `conda` is not a command on your machine — you have no conda, thus pip.
+
+With conda, the name of the torch package is `pytorch-cpu`, and not `torch`:
+`conda install conda-forge::pytorch-cpu`. The command `conda install torch`
+fails. With pip, the name is `torch`: `python -m pip install torch`.
+
+Do not mix the two tools. A numpy from conda and a torch from pip each bring
+their own copy of a file with the name `libiomp5md.dll`. Two copies of it in
+one process stop the notebook at the first figure, with the message `OMP:
+Error #15`. No setting repairs this. Make a new environment instead, as
+below, and take the four libraries from one source only.
 
 **If you have no Python yet**, make a new environment in the project folder.
 The commands are not the same on all systems. Use the block for your system.
