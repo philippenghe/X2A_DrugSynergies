@@ -104,13 +104,28 @@ runs normally. For that route the students need two files, the notebook and
 the archive, both downloadable from this repository. Nothing to do in advance:
 the fallback only appears when the clone does not work.
 
-**On your own machine, if you already use Jupyter.** The lab needs numpy,
-pandas, matplotlib and torch, and nothing else. Install nothing before you
-know what is absent: in the folder of the lab, run
+**On your own machine.** First get the files. This works the same on
+Windows, macOS and Linux:
 
 ```
-python check_install.py
+cd ~
+git clone https://github.com/philippenghe/X2A_DrugSynergies.git
+cd X2A_DrugSynergies
 ```
+
+These commands need git. Students who do not have git take the archive in
+place of the clone: **Code > Download ZIP** on this page, then step 1 of
+[`GETTING_STARTED.md`](GETTING_STARTED.md).
+
+`git clone` makes the project folder in the directory where you are, thus in
+your home folder here. Do not put the project in a folder that a cloud
+service synchronizes. On Windows, OneDrive usually synchronizes the
+`Documents` folder, and this is why these commands use your home folder.
+
+**Then, if you already use Jupyter**, install nothing before you know what is
+absent. The lab needs numpy, pandas, matplotlib and torch, and nothing else.
+Run `python check_install.py` on Windows, or `python3 check_install.py` on
+macOS and Linux.
 
 If every step is `OK`, open `TD_synergies.ipynb` in your Jupyter and start.
 If the first step fails, it names the library that is absent; install that
@@ -119,24 +134,13 @@ one only, with conda if your other libraries come from conda (the package is
 pip beside a numpy from conda: two copies of the Intel OpenMP library stop
 the notebook at the first figure.
 
-**On your own machine, with no Python yet.** Make a new environment. The
-commands are not the same on all systems. Use the block for your system. Give
-one command at a time, and wait until it is complete.
-
-The first commands need git. Students who do not have git take the archive in
-place of the clone: **Code > Download ZIP** on this page, then step 1 of
-[`GETTING_STARTED.md`](GETTING_STARTED.md).
-
-Put the project in a folder that no cloud service synchronizes. On Windows,
-OneDrive usually synchronizes the `Documents` folder. Thus the commands below
-use your home folder, which OneDrive does not synchronize.
+**If you have no Python yet**, make a new environment in the project folder.
+The commands are not the same on all systems. Use the block for your system.
+Give one command at a time, and wait until it is complete.
 
 On **macOS** or **Linux**, in Terminal:
 
 ```bash
-cd ~
-git clone https://github.com/philippenghe/X2A_DrugSynergies.git
-cd X2A_DrugSynergies
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install --upgrade pip
@@ -148,9 +152,6 @@ jupyter lab TD_synergies.ipynb
 On **Windows**, in PowerShell:
 
 ```powershell
-cd $HOME
-git clone https://github.com/philippenghe/X2A_DrugSynergies.git
-cd X2A_DrugSynergies
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip

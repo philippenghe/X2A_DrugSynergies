@@ -21,6 +21,14 @@ if sys.platform == "win32" and "KMP_DUPLICATE_LIB_OK" not in os.environ:
     os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
     print("Windows: OpenMP workaround is active. See the README.\n")
 
+if not (os.path.exists("td_utils.py") and os.path.isdir("data")):
+    print("This command must run in the folder of the lab. This folder holds\n"
+          "TD_synergies.ipynb, td_utils.py and a data folder.\n\n"
+          f"You are in:  {os.getcwd()}\n\n"
+          "Go into the folder of the lab, then give the command again. If you\n"
+          "do not have the files, see 'Get the files' in GETTING_STARTED.md.")
+    sys.exit(1)
+
 STEPS = []
 
 

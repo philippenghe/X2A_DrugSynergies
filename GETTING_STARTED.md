@@ -81,13 +81,13 @@ There are two ways. The first way needs git. To know if you have git, type
 
 **Way 1, with git.** Open a terminal, then give these commands:
 
-```powershell
-cd $HOME
+```
+cd ~
 git clone https://github.com/philippenghe/X2A_DrugSynergies.git
 cd X2A_DrugSynergies
 ```
 
-On macOS or Linux, write `cd ~` in place of the first command.
+These three commands are the same on Windows, macOS and Linux.
 
 `git clone` makes the project folder in the directory where you are. Thus
 these three commands put the project in your home folder. Keep this terminal
@@ -119,8 +119,9 @@ the two ways below. Take way A if it applies to you.
 
 #### Way A — you already use Jupyter
 
-Do not install anything yet. First look at what you have. In the folder of
-the lab, give this command:
+Do not install anything yet. First look at what you have. Your terminal must
+be in the folder of the lab: you cannot do this step before step 1. Give this
+command:
 
 ```
 python check_install.py
