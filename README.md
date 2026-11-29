@@ -104,39 +104,65 @@ runs normally. For that route the students need two files, the notebook and
 the archive, both downloadable from this repository. Nothing to do in advance:
 the fallback only appears when the clone does not work.
 
-**On your own machine.** First get the files:
+**On your own machine.** The commands are not the same on all systems. Use
+the block for your system. Give one command at a time, and wait until it is
+complete.
+
+On **macOS** or **Linux**, in Terminal:
 
 ```bash
-cd ~/Documents                    # Windows: cd $HOME\Documents
+cd ~/Documents
 git clone https://github.com/philippenghe/X2A_DrugSynergies.git
 cd X2A_DrugSynergies
-```
-
-The first line decides where everything lands: `git clone` makes the folder
-inside the directory you are in, and a terminal usually starts in your home
-folder.
-
-Then install the libraries. **With `pip`, in a new virtual environment** —
-the recommended route:
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-**Or with `conda`**, from the file in this repository, which takes every
-package from conda-forge:
-
-```bash
-conda env create -f environment.yml && conda activate td-synergies
-```
-
-Either way, finish with:
-
-```bash
-python3 check_install.py          # checks that everything works
+python3 check_install.py
 jupyter lab TD_synergies.ipynb
 ```
+
+On **Windows**, in PowerShell:
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/philippenghe/X2A_DrugSynergies.git
+cd X2A_DrugSynergies
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python check_install.py
+jupyter lab TD_synergies.ipynb
+```
+
+Do not put two commands on one line with `&&`. PowerShell does not accept
+this.
+
+`git clone` makes the project folder inside the directory you are in. The
+first command puts you in `Documents`. Thus the project goes to
+`Documents/X2A_DrugSynergies`.
+
+The `venv` command makes a virtual environment. The command after it starts
+the environment. Then the prompt starts with `(.venv)`. This tells you that
+`pip` installs the libraries in the project, and not in your main Python.
+
+**If PowerShell refuses `.venv\Scripts\Activate.ps1`** with a message about
+scripts that are disabled, give this command, then give the activation
+command again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+**Or use `conda`** in place of the `venv` and `pip` commands. The file in
+this repository takes every package from conda-forge. These two commands are
+the same on all systems:
+
+```bash
+conda env create -f environment.yml
+conda activate td-synergies
+```
+
+Then give the `check_install.py` and `jupyter lab` commands of your block.
 
 The two routes differ in where the environment lives. With `pip`, it is the
 `.venv` folder inside `X2A_DrugSynergies`: delete that one folder and nothing

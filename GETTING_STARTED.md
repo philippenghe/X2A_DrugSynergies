@@ -84,11 +84,34 @@ If you do not, you are in the wrong place and the next commands will fail.
 
 ### 3. Make a clean environment and install four libraries
 
-```bash
+Give one command at a time. Do not join two commands with `&&`: PowerShell
+does not accept this.
+
+On **Windows**, in PowerShell:
+
+```powershell
 python -m venv .venv
-.venv\Scripts\activate        # Windows
-source .venv/bin/activate     # macOS and Linux
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+```
+
+On **macOS** or **Linux**:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+After the second command, the prompt starts with `(.venv)`. If it does not,
+the environment is not active. Then `pip` installs in the wrong place: stop
+and do the second command again.
+
+On Windows, the second command can give a message about scripts that are
+disabled. Give this command, then the second command again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
 **Do not skip the virtual environment, above all if you have Anaconda.**
