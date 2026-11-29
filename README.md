@@ -237,10 +237,12 @@ tools/ipc.py, torch_pickle.py  Feather and PyTorch-pickle readers, no dependency
 
 ## Notes for the teacher
 
-**What the students write.** Five gaps, about thirty lines: the Bliss
-expectation on a dose grid, the three blocks of the network, the forward pass
-with a shared encoder, the five steps of one training epoch, the precision at
-rank k, and the three acquisition functions. Everything else is given,
+**What the students write.** Five incomplete cells, eight tasks (`TODO 1` to
+`TODO 4c`), about thirty lines: the Bliss expectation on a dose grid, the
+three blocks of the network, the forward pass with a shared encoder, the five
+steps of one training epoch, the precision at rank k, and the three
+acquisition functions. The blocks and the forward pass share one cell, which
+is why the six items above sit in five cells. Everything else is given,
 otherwise 90 minutes is not enough.
 
 Part 2 carries most of the work now. A test cell runs between the model and

@@ -46,9 +46,11 @@ install anything.
 Go down the notebook cell by cell. Read the text cells; run the code cells
 with Shift + Enter, in order.
 
-Five places are marked `# TODO`. Write your code there before you run the
-cell. The notebook explains what each one must do, and part 2 has a test cell
-that tells you whether your network is correct before you train it.
+Five code cells are not complete. In these cells, the lines marked `# TODO`
+tell you what to write. There are eight tasks, from `TODO 1` to `TODO 4c`.
+Two of them are in the same cell. Write your code before you run the cell.
+The notebook explains what each task must do, and part 2 has a test cell that
+tells you whether your network is correct before you train it.
 
 If a cell fails, read the last line of the error first. It usually names the
 problem.
