@@ -152,11 +152,11 @@ With conda, the name of the torch package is `pytorch-cpu`, and not `torch`:
 `conda install conda-forge::pytorch-cpu`. The command `conda install torch`
 fails. With pip, the name is `torch`: `python -m pip install torch`.
 
-Do not mix the two tools. A numpy from conda and a torch from pip each bring
-their own copy of a file with the name `libiomp5md.dll`. Two copies of it in
-one process stop the notebook at the first figure, with the message `OMP:
-Error #15`. No setting repairs this. Make a new environment instead, as
-below, and take the four libraries from one source only.
+Do not mix the two tools. Libraries from conda and libraries from pip can
+each bring their own copy of a file with the name `libiomp5md.dll`. Two
+copies of it in one process stop the notebook at the first figure, with the
+message `OMP: Error #15`. No setting repairs this. Make a new environment
+instead, as below, and take the four libraries from one source only.
 
 **If you have no Python yet**, make a new environment in the project folder.
 The commands are not the same on all systems. Use the block for your system.
@@ -235,12 +235,10 @@ td-synergies` takes it away.
 The lab needs numpy, pandas, matplotlib and torch only. All four are already
 installed on Colab.
 
-**Do not install torch with `pip` inside an Anaconda environment.** This is
-the one combination that breaks. The conda packages bring the Intel maths
-library, and the pip package of torch brings a second copy of the Intel
-OpenMP runtime. Two copies in one process stop the kernel at the first
-figure. Use one package manager, not two: either the `pip` route above in a
-new virtual environment, or the conda file. See Troubleshooting below.
+**Do not install torch with `pip` in a conda environment.** This is the one
+combination that breaks, and the conda channel does not change it. Use one
+package manager, not two: either the `pip` route above in a new virtual
+environment, or the conda file `environment.yml`. See Troubleshooting below.
 
 **Before the session**: open the notebook and run the first cell, so that any
 installation problem is solved in advance and not during the lab.
@@ -248,19 +246,25 @@ installation problem is solved in advance and not during the lab.
 ## Troubleshooting
 
 **The kernel dies, and the terminal shows "OMP: Error #15".** This happens on
-Windows. PyTorch and numpy each carry a copy of the Intel OpenMP library, and
-two copies in one process stop the process. The notebook sets
-`KMP_DUPLICATE_LIB_OK=TRUE` on Windows, which lets the process continue. Intel
-calls this workaround unsafe, because it can also give wrong results without
-any message.
+Windows, when one process loads two copies of `libiomp5md.dll`, the Intel
+OpenMP runtime. A conda environment and a pip package can each bring a copy:
+on conda-forge the file comes with the `llvm-openmp` package, which many
+packages need, and the torch wheel from PyPI holds its own copy in
+`site-packages/torch/lib`. The notebook sets `KMP_DUPLICATE_LIB_OK=TRUE` on
+Windows, which lets the process continue. Intel calls this workaround unsafe,
+because it can also give wrong results without any message.
 
 Two clean solutions remove the conflict instead:
 
 - use one single source for the packages. The conda file in this repository
-  takes pytorch and numpy from conda-forge, so there is one OpenMP library
-  only: `conda env create -f environment.yml`.
-- or use a pip virtual environment, with no conda in it. The numpy wheel on
-  PyPI uses OpenBLAS and not MKL, so there is no second copy.
+  takes pytorch and numpy from conda-forge, so one copy of the file serves
+  everything: `conda env create -f environment.yml`.
+- or use a pip virtual environment, with no conda in it. There, only torch
+  brings this file, thus there is one copy again.
+
+To see the copies on your own machine, use `conda list llvm-openmp` for the
+conda one, and look for `libiomp5md.dll` under `site-packages/torch/lib` for
+the pip one.
 
 A mix of the two package managers in the same environment is the usual cause.
 

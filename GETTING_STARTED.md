@@ -171,10 +171,10 @@ For torch, the name of the pip package is `torch`.
 
 #### Why you must not mix the two tools
 
-A numpy from conda and a torch from pip each bring their own copy of a file
-with the name `libiomp5md.dll`. This file controls the processors. Two copies
-of it in one process stop the notebook at the first figure, with the message
-`OMP: Error #15`.
+Libraries from conda and libraries from pip can each bring their own copy of
+a file with the name `libiomp5md.dll`. This file shares the work between the
+processors. Two copies of it in one process stop the notebook at the first
+figure, with the message `OMP: Error #15`.
 
 No setting repairs this. If it happens to you, do way B: a new environment
 holds one set of libraries only, from one source.
