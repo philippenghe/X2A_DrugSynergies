@@ -127,7 +127,12 @@ absent. The lab needs numpy, pandas, matplotlib and torch, and nothing else.
 Run `python check_install.py` on Windows, or `python3 check_install.py` on
 macOS and Linux.
 
-If every step is `OK`, open `TD_synergies.ipynb` in your Jupyter and start.
+If every step is `OK`, start the notebook from the same terminal with
+`jupyter lab TD_synergies.ipynb`. Your browser opens on the notebook; if it
+does not, the terminal prints an address that starts with
+`http://localhost:8888/`. Keep that terminal open while you work, because it
+holds the Jupyter server, and press Ctrl+C in it at the end.
+
 If the first step fails, it names the library that is absent; install that
 one only, with conda if your other libraries come from conda (the package is
 `pytorch-cpu`, not `torch`), with pip if they come from pip. Never torch from

@@ -201,20 +201,40 @@ disabled. Give this command, then the second command again:
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
-### 4. Check that it works
+### 4. Check that it works (after way B)
 
 ```bash
 python check_install.py
 ```
 
 The script loads the data, builds a network, trains it for five epochs and
-times each step. If something is missing, it says which step failed.
+times each step. If something is missing, it says which step failed. After
+way A you did this already.
 
 ### 5. Start the notebook
+
+Give this command in the same terminal:
 
 ```bash
 jupyter lab TD_synergies.ipynb
 ```
+
+Your browser opens, and it shows the notebook. If your browser does not open,
+read the terminal: it prints an address that starts with
+`http://localhost:8888/`. Copy this address into your browser.
+
+If the command gives a message that `jupyter` is not a command, you have the
+classic interface only. Then give this command:
+
+```bash
+jupyter notebook TD_synergies.ipynb
+```
+
+**Keep this terminal open while you work.** It holds the Jupyter server. If
+you close the terminal, the notebook stops.
+
+To stop Jupyter at the end, click in the terminal, then press Ctrl+C. Press it
+two times if Jupyter asks you to confirm.
 
 From here, follow steps 5 and 6 of part A. The only difference: the first cell
 downloads nothing, because the files are already next to the notebook.
