@@ -67,9 +67,12 @@ nothing to save.
 Use this way only if Python already works on your computer.
 
 Put the project in a folder that **no cloud service synchronizes**. Google
-Drive, OneDrive and Dropbox folders are not correct. The environment that you
-make in step 3 holds thousands of files. The synchronization of these files is
-very slow, and it can fail.
+Drive, OneDrive and Dropbox folders are not correct. A Python environment
+holds thousands of files. The synchronization of these files is very slow,
+and it can fail.
+
+On Windows, OneDrive usually synchronizes your `Documents` folder. Thus the
+commands below use your home folder, which OneDrive does not synchronize.
 
 ### 1. Get the files
 
@@ -79,15 +82,15 @@ There are two ways. The first way needs git. To know if you have git, type
 **Way 1, with git.** Open a terminal, then give these commands:
 
 ```powershell
-cd $HOME\Documents
+cd $HOME
 git clone https://github.com/philippenghe/X2A_DrugSynergies.git
 cd X2A_DrugSynergies
 ```
 
-On macOS or Linux, write `cd ~/Documents` in place of the first command.
+On macOS or Linux, write `cd ~` in place of the first command.
 
 `git clone` makes the project folder in the directory where you are. Thus
-these three commands put the project in your `Documents`. Keep this terminal
+these three commands put the project in your home folder. Keep this terminal
 for all the next steps, and go directly to step 3.
 
 **Way 2, without git.** On the repository page, click the green **Code**
@@ -109,10 +112,42 @@ The terminal must be **inside** the folder that holds `TD_synergies.ipynb`.
 Type `dir` on Windows, or `ls` elsewhere: you should see the notebook listed.
 If you do not, you are in the wrong place and the next commands will fail.
 
-### 3. Make a clean environment and install four libraries
+### 3. Install what is missing
 
-Give one command at a time. Do not join two commands with `&&`: PowerShell
-does not accept this.
+The lab needs four libraries only: numpy, pandas, matplotlib and torch. Read
+the two ways below. Take way A if it applies to you.
+
+#### Way A — you already use Jupyter
+
+Then you have numpy, pandas and matplotlib. Install torch only: one command.
+
+If you have conda (Anaconda or Miniconda):
+
+```
+conda install conda-forge::pytorch-cpu
+```
+
+If you have a Python with pip, and no conda:
+
+```
+python -m pip install torch
+```
+
+Use conda for torch if you have conda. Use pip for torch only if you do not
+have conda. **Do not install torch with pip in a conda environment.** Each
+package manager brings its own copy of the Intel OpenMP library. Two copies
+in one process stop the notebook at the first figure, with no useful message.
+
+conda needs some minutes to find a correct set of packages. If it cannot, or
+if the command gives errors, use way B.
+
+Then go to step 4.
+
+#### Way B — you do not have Jupyter, or way A does not work
+
+Make a new environment, and install the four libraries in it. Give one
+command at a time. Do not join two commands with `&&`: PowerShell does not
+accept this.
 
 On **Windows**, in PowerShell:
 
@@ -135,6 +170,12 @@ python3 -m pip install -r requirements.txt
 After the second command, the prompt starts with `(.venv)`. If it does not,
 the environment is not active. Stop, and do the second command again.
 
+The last command needs some minutes. First it prints a long list of names:
+these are the packages that it installs, approximately 110 of them. Then the
+line at the bottom shows the progress, and it stops for two to five minutes on
+`torch`. This package is 200 MB. The installation is not blocked. Wait until
+the prompt comes back.
+
 Write `python -m pip`, and not `pip`. The two commands are not equivalent.
 `python -m pip` always installs in the Python that you run. `pip` alone can
 install in a different Python. If `check_install.py` tells you that numpy is
@@ -146,11 +187,6 @@ disabled. Give this command, then the second command again:
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
-
-**Do not skip the virtual environment, above all if you have Anaconda.**
-Installing torch with pip inside an Anaconda environment puts two copies of
-the Intel OpenMP library in one process. The notebook then stops at the first
-figure, with no useful message. A new virtual environment avoids this.
 
 ### 4. Check that it works
 

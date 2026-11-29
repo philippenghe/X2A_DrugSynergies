@@ -104,19 +104,41 @@ runs normally. For that route the students need two files, the notebook and
 the archive, both downloadable from this repository. Nothing to do in advance:
 the fallback only appears when the clone does not work.
 
-**On your own machine.** The commands are not the same on all systems. Use
-the block for your system. Give one command at a time, and wait until it is
-complete.
+**On your own machine, if you already use Jupyter.** The lab needs numpy,
+pandas, matplotlib and torch. You have the first three. Install torch only,
+with conda if you have conda:
+
+```
+conda install conda-forge::pytorch-cpu
+```
+
+or with pip if you have no conda:
+
+```
+python -m pip install torch
+```
+
+Do not install torch with pip in a conda environment: two copies of the Intel
+OpenMP library stop the notebook at the first figure. Then open
+`TD_synergies.ipynb` in your Jupyter, and run `python check_install.py` first
+if you want the timings.
+
+**On your own machine, with no Python yet.** Make a new environment. The
+commands are not the same on all systems. Use the block for your system. Give
+one command at a time, and wait until it is complete.
 
 The first commands need git. Students who do not have git take the archive in
 place of the clone: **Code > Download ZIP** on this page, then step 1 of
-[`GETTING_STARTED.md`](GETTING_STARTED.md). Put the project in a folder that
-no cloud service synchronizes.
+[`GETTING_STARTED.md`](GETTING_STARTED.md).
+
+Put the project in a folder that no cloud service synchronizes. On Windows,
+OneDrive usually synchronizes the `Documents` folder. Thus the commands below
+use your home folder, which OneDrive does not synchronize.
 
 On **macOS** or **Linux**, in Terminal:
 
 ```bash
-cd ~/Documents
+cd ~
 git clone https://github.com/philippenghe/X2A_DrugSynergies.git
 cd X2A_DrugSynergies
 python3 -m venv .venv
@@ -130,7 +152,7 @@ jupyter lab TD_synergies.ipynb
 On **Windows**, in PowerShell:
 
 ```powershell
-cd $HOME\Documents
+cd $HOME
 git clone https://github.com/philippenghe/X2A_DrugSynergies.git
 cd X2A_DrugSynergies
 python -m venv .venv
@@ -141,12 +163,16 @@ python check_install.py
 jupyter lab TD_synergies.ipynb
 ```
 
+The installation of the packages needs some minutes, and it stops for two to
+five minutes on `torch`, which is 200 MB. This is normal.
+
 Do not put two commands on one line with `&&`. PowerShell does not accept
 this.
 
 `git clone` makes the project folder inside the directory you are in. The
-first command puts you in `Documents`. Thus the project goes to
-`Documents/X2A_DrugSynergies`.
+first command puts you in your home folder. Thus the project goes to
+`X2A_DrugSynergies` directly in your home folder. Any other folder is correct,
+if no cloud service synchronizes it.
 
 The `venv` command makes a virtual environment. The command after it starts
 the environment. Then the prompt starts with `(.venv)`.
