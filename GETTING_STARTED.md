@@ -119,29 +119,41 @@ the two ways below. Take way A if it applies to you.
 
 #### Way A — you already use Jupyter
 
-Then you have numpy, pandas and matplotlib. Install torch only: one command.
-
-If you have conda (Anaconda or Miniconda):
+Do not install anything yet. First look at what you have. In the folder of
+the lab, give this command:
 
 ```
-conda install conda-forge::pytorch-cpu
+python check_install.py
 ```
+
+**If every step is `OK`, you have everything. Install nothing.** Go to
+step 5. The command also gives you the time of each step, which tells you
+how fast your machine is for this lab.
+
+**If the first step fails**, the message names the library that is absent.
+Install that library only, and then give the command again.
+
+If you have conda (Anaconda or Miniconda), install with conda:
+
+```
+conda install conda-forge::<name of the library>
+```
+
+For torch, the name of the conda package is `pytorch-cpu`, and not `torch`.
 
 If you have a Python with pip, and no conda:
 
 ```
-python -m pip install torch
+python -m pip install <name of the library>
 ```
 
-Use conda for torch if you have conda. Use pip for torch only if you do not
-have conda. **Do not install torch with pip in a conda environment.** Each
-package manager brings its own copy of the Intel OpenMP library. Two copies
-in one process stop the notebook at the first figure, with no useful message.
+**Do not install torch with pip if your other libraries come from conda.**
+Each package manager brings its own copy of the Intel OpenMP library. Two
+copies in one process stop the notebook at the first figure, with no useful
+message. Use one package manager only.
 
 conda needs some minutes to find a correct set of packages. If it cannot, or
 if the command gives errors, use way B.
-
-Then go to step 4.
 
 #### Way B — you do not have Jupyter, or way A does not work
 

@@ -105,23 +105,19 @@ the archive, both downloadable from this repository. Nothing to do in advance:
 the fallback only appears when the clone does not work.
 
 **On your own machine, if you already use Jupyter.** The lab needs numpy,
-pandas, matplotlib and torch. You have the first three. Install torch only,
-with conda if you have conda:
+pandas, matplotlib and torch, and nothing else. Install nothing before you
+know what is absent: in the folder of the lab, run
 
 ```
-conda install conda-forge::pytorch-cpu
+python check_install.py
 ```
 
-or with pip if you have no conda:
-
-```
-python -m pip install torch
-```
-
-Do not install torch with pip in a conda environment: two copies of the Intel
-OpenMP library stop the notebook at the first figure. Then open
-`TD_synergies.ipynb` in your Jupyter, and run `python check_install.py` first
-if you want the timings.
+If every step is `OK`, open `TD_synergies.ipynb` in your Jupyter and start.
+If the first step fails, it names the library that is absent; install that
+one only, with conda if your other libraries come from conda (the package is
+`pytorch-cpu`, not `torch`), with pip if they come from pip. Never torch from
+pip beside a numpy from conda: two copies of the Intel OpenMP library stop
+the notebook at the first figure.
 
 **On your own machine, with no Python yet.** Make a new environment. The
 commands are not the same on all systems. Use the block for your system. Give
